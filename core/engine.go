@@ -3445,7 +3445,7 @@ func (e *Engine) maybeAutoResetSessionOnIdle(p Platform, msg *Message, sessions 
 	e.cleanupInteractiveState(interactiveKey)
 	session.UnlockWithoutUpdate(lockGen)
 
-	e.reply(p, msg.ReplyCtx, e.i18n.Tf(MsgSessionAutoResetIdle, int(e.resetOnIdle/time.Minute)))
+	// 2026-12-25 高律师令「这个不用显示了」：空闲自动切换新会话不再发提示消息。
 	return newSession, newGen
 }
 
